@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cb-ocean: #2a4862;
+    --cb-ocean-deep: #16293b;
+    --cb-ocean-midnight: #0e1c29;
+    --cb-foam: #e8f0f6;
+    --cb-sand: #f4efe6;
+    --cb-accent: #7ec8e3;
+    --cb-coral: #e89b72;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--cb-ocean-deep);
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-condensed {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+}
+
+@keyframes gentle-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.03);
+  }
+}
+
+.water-glow {
+  animation: gentle-drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-glow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
